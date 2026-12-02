@@ -26,7 +26,7 @@ function Join-ScriptExtent {
         $startOffset = [Linq.Enumerable]::Min($extentList.StartOffset -as [int[]])
         $endOffset   = [Linq.Enumerable]::Max($extentList.EndOffset -as [int[]])
 
-        return New-Object Microsoft.PowerShell.EditorServices.FullScriptExtent @(
+        return [Microsoft.PowerShell.EditorServices.Extensions.FileScriptExtent, Microsoft.PowerShell.EditorServices]::FromOffsets(
             $psEditor.GetEditorContext().CurrentFile,
             $startOffset,
             $endOffset)
